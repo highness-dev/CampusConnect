@@ -18,11 +18,29 @@ body {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
     border-radius: 15px;
     text-align: center;
-    transition: transform 0.3s ease;
+    animation: fade-in 0.6s ease-in-out;
 }
 
 .container:hover {
     transform: translateY(-2px);
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo */
+.logo {
+    width: 80px;
+    height: auto;
+    margin-bottom: 10px;
 }
 
 /* Headings */
@@ -31,6 +49,11 @@ h2 {
     color: #4e148c; /* deep violet */
     font-weight: 600;
     font-size: 24px;
+    transition: color 0.3s ease;
+}
+
+h2:hover {
+    color: #6a1b9a;
 }
 
 /* Form Styles */
@@ -66,22 +89,29 @@ select {
     background-color: #fff;
 }
 
+/* Button Group Layout */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
 /* Buttons */
 button {
     padding: 12px;
-    margin-top: 20px;
     background-color: #4db6ac; /* teal */
     color: white;
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    width: 95%;
+    width: 100%;
     font-size: 16px;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 button:hover {
     background-color: #00897b;
+    transform: scale(1.02);
 }
 
 /* Paragraph and Links */
@@ -95,10 +125,12 @@ a {
     color: #6a1b9a;
     text-decoration: none;
     font-weight: 500;
+    transition: color 0.2s ease;
 }
 
 a:hover {
     text-decoration: underline;
+    color: #4e148c;
 }
 
 /* Flash Messages */
@@ -134,4 +166,37 @@ a:hover {
     background-color: #e3f2fd;
     color: #0277bd;
     border-left: 4px solid #29b6f6;
+}
+
+/* Responsive */
+@media screen and (max-width: 480px) {
+    .container {
+        width: 90%;
+        padding: 25px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    button {
+        font-size: 15px;
+    }
+}
+.description {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 25px;
+    padding: 0 10px;
+    line-height: 1.5;
+}
+.logo {
+    width: 80px;
+    margin-bottom: 20px;
+}
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 16px;
 }

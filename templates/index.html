@@ -1,14 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Portal</title>
+    <meta charset="UTF-8">
+    <title>CampusConnect - Student Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<div class="container">
-    <h2>Welcome to the Student Portal</h2>
-    <a href="{{ url_for('register') }}"><button>Register</button></a>
-    <a href="{{ url_for('login') }}"><button>Login</button></a>
+<div class="container fade-in">
+<img src="{{ url_for('static', filename='img/logo.jpeg') }}" alt="Student Portal Logo" class="logo">
+
+    <h2>Welcome to CampusConnect</h2>
+
+    <p class="description">
+        CampusConnect is your one-stop portal for student registration and login. Stay connected, manage your details, and access everything you need for a smooth academic journey.
+    </p>
+
+    <div class="button-group">
+        <a href="{{ url_for('register') }}"><button>Register</button></a>
+        <a href="{{ url_for('login') }}"><button>Login</button></a>
+    </div>
 </div>
 </body>
 </html>

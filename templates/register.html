@@ -1,26 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Register | Student Portal</title>
+    <title>Register | CampusConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        const facultyDepartments = {
+            "Engineering": [
+                "Mechanical Engineering",
+                "Electrical Engineering",
+                "Civil Engineering",
+                "Computer Engineering",
+                "Chemical Engineering"
+            ],
+            "Social Sciences": [
+                "Sociology",
+                "Political Science",
+                "Economics",
+                "Psychology"
+            ],
+            "Natural Sciences": [
+                "Biochemistry",
+                "Microbiology",
+                "Computer Science",
+                "Mathematics",
+                "Physics"
+            ],
+            "Management": [
+                "Accounting",
+                "Business Administration",
+                "Banking and Finance",
+                "Marketing"
+            ],
+            "Arts": [
+                "English",
+                "Philosophy",
+                "History",
+                "Linguistics",
+                "Theatre Arts"
+            ],
+            "Education": [
+                "Education Management",
+                "Guidance and Counselling",
+                "Educational Psychology",
+                "Curriculum Studies"
+            ],
+            "Medical Sciences": [
+                "Nursing",
+                "Medicine & Surgery",
+                "Pharmacy",
+                "Medical Laboratory Science"
+            ]
+        };
+
+        function updateDepartments() {
+            const facultySelect = document.getElementById("faculty");
+            const departmentSelect = document.getElementById("department");
+            const selectedFaculty = facultySelect.value;
+
+            departmentSelect.innerHTML = '<option value="" disabled selected>Select Department</option>';
+
+            if (facultyDepartments[selectedFaculty]) {
+                facultyDepartments[selectedFaculty].forEach(function(dept) {
+                    const option = document.createElement("option");
+                    option.value = dept;
+                    option.text = dept;
+                    departmentSelect.appendChild(option);
+                });
+            }
+        }
+    </script>
 </head>
 <body>
 <div class="container">
-    <h2>Create an Account</h2>
 
+    <!-- Logo -->
+    <img src="{{ url_for('static', filename='img/logo.jpeg') }}" alt="CampusConnect Logo" class="logo">
+    <h1 style="text-align: center; margin-top: 0; color: #003366;">Register to CampusConnect</h1>
+
+    <h2>Student Registration</h2>
+
+    <!-- Flash messages -->
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% for category, message in messages %}
         <div class="flash {{ category }}">{{ message }}</div>
       {% endfor %}
     {% endwith %}
 
+    <!-- Registration Form -->
     <form method="POST">
+
+        <!-- Basic Info -->
         <input type="text" name="fullname" placeholder="Full Name" required><br>
         <input type="email" name="email" placeholder="Email Address" required><br>
         <input type="tel" name="phone" placeholder="Phone Number" required><br>
         <input type="date" name="dob" placeholder="Date of Birth" required><br>
 
+        <!-- Gender -->
         <select name="gender" required>
             <option value="" disabled selected>Select Gender</option>
             <option value="Male">Male</option>
@@ -28,13 +105,44 @@
             <option value="Other">Other</option>
         </select><br>
 
+        <!-- Label -->
+        <p style="margin: 10px 0 5px;"><strong>Choose your course of study and level:</strong></p>
+
+        <!-- Faculty -->
+        <select name="faculty" id="faculty" onchange="updateDepartments()" required>
+            <option value="" disabled selected>Select Faculty</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Social Sciences">Social Sciences</option>
+            <option value="Natural Sciences">Natural Sciences</option>
+            <option value="Management">Management</option>
+            <option value="Arts">Arts</option>
+            <option value="Education">Education</option>
+            <option value="Medical Sciences">Medical Sciences</option>
+        </select><br>
+
+        <!-- Department (auto updates) -->
+        <select name="department" id="department" required>
+            <option value="" disabled selected>Select Department</option>
+        </select><br>
+
+        <!-- Level -->
+        <select name="level" required>
+            <option value="" disabled selected>Select Level</option>
+            <option value="100">100 Level</option>
+            <option value="200">200 Level</option>
+            <option value="300">300 Level</option>
+            <option value="400">400 Level</option>
+            <option value="500">500 Level</option>
+        </select><br>
+
+        <!-- Password Fields -->
         <input type="password" name="password" placeholder="Password" required><br>
         <input type="password" name="confirm_password" placeholder="Confirm Password" required><br>
 
         <button type="submit">Register</button>
     </form>
 
-    <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+    <p>Are you a Student? <a href="{{ url_for('login') }}">Login here</a></p>
 </div>
 </body>
 </html>

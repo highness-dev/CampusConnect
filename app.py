@@ -8,7 +8,7 @@ app.secret_key = 'supersecretkey'  # Change this in production
 conn = psycopg2.connect(
     dbname="postgres",
     user="postgres",
-    password="goodness",
+    password="highness",
     host="localhost",
     port="5432"
 )
@@ -86,6 +86,10 @@ def dashboard():
         flash("Please login first.", "warning")
         return redirect(url_for('login'))
     return render_template('dashboard.html', fullname=session['fullname'])
+@app.route('/forgot-password', methods=['GET', 'POST'])
+def forgot_password():
+    return render_template('forgot_password.html')
+
 
 @app.route('/logout')
 def logout():
